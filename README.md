@@ -4,6 +4,10 @@ A userscript for [TwoStrangers](https://twostrangers.pages.dev) that skips stran
 
 Pick one or more countries and press **Start searching**. The script reads the country the site shows for each new stranger. If it isn't on your list, the script presses **Skip** for you. When someone from one of your countries joins, it stops and the tab title flashes.
 
+[![Demo: picking France, auto-skipping strangers, then stopping on a match](assets/demo.gif)](assets/demo.mp4)
+
+<sub>Click the preview to watch the full-quality video.</sub>
+
 ## Install
 
 1. Install a userscript manager in your browser:

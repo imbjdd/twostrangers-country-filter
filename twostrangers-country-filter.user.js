@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TwoStrangers – Country Filter
 // @namespace    twostrangers-country-filter
-// @version      3.0.1
+// @version      3.0.2
 // @author       imbjdd
 // @license      MIT
 // @homepageURL  https://github.com/imbjdd/twostrangers-country-filter
@@ -42,7 +42,7 @@
   function nameOf(code) {
     try { return (names && names.of(code)) || code; } catch (e) { return code; }
   }
-  var EXCLUDE = { EU: 1, EZ: 1, UN: 1, UK: 1, QO: 1, XA: 1, XB: 1, ZZ: 1 };
+  var EXCLUDE = { EU: 1, EZ: 1, UN: 1, UK: 1, FX: 1, QO: 1, XA: 1, XB: 1, ZZ: 1 };
   var ALL = [];
   for (var a = 65; a <= 90; a++) {
     for (var b = 65; b <= 90; b++) {
