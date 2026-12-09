@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TwoStrangers – Country Filter
 // @namespace    twostrangers-country-filter
-// @version      3.0.2
+// @version      3.0.3
 // @author       imbjdd
 // @license      MIT
 // @homepageURL  https://github.com/imbjdd/twostrangers-country-filter
@@ -349,6 +349,26 @@
     }, DELAY_MS);
   }
 
+  function leaveNext() {
+    if (acting) return;
+    acting = true;
+    setTimeout(function () {
+      var b = btnEl();
+      if (!settings.active || !b || b.disabled || btnLabel(b) !== "Next") { acting = false; return; }
+      setStatus("Stranger left, searching again", "run");
+      b.click();
+      setTimeout(function () {
+        var b2 = btnEl();
+        if (settings.active && b2 && !b2.disabled && btnLabel(b2) === "Next") {
+          var esc = { key: "Escape", code: "Escape", keyCode: 27, which: 27, bubbles: true, cancelable: true };
+          window.dispatchEvent(new KeyboardEvent("keydown", esc));
+          document.dispatchEvent(new KeyboardEvent("keydown", esc));
+        }
+        acting = false;
+      }, 1200);
+    }, DELAY_MS);
+  }
+
   // The site is a single-page app: it goes from / to /chat without reloading,
   // so the script runs on every page and only shows the panel on /chat.
   function onChat() { return /^\/chat/.test(location.pathname); }
@@ -387,7 +407,7 @@
     // the right country, keep searching.
     var b = btnEl();
     if (b && !b.disabled && btnLabel(b) === "Next" && !(room && room.matched)) {
-      pressNext("(stranger left)");
+      leaveNext();
     }
   }
 
